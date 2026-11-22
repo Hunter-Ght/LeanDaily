@@ -1,3 +1,4 @@
+import '../../config/features.dart';
 import '../../l10n/localized_text.dart';
 
 import 'package:flutter/widgets.dart';
@@ -157,12 +158,13 @@ class MePage extends StatelessWidget {
                     icon: 'note',
                     onTap: () => openAndroidSettings(context),
                   ),
-                  MeRow(
-                    label: 'AI 拍照识别',
-                    icon: 'camera',
-                    value: aiProviderLabel(app.settings.value),
-                    onTap: () => openAiSettings(context),
-                  ),
+                  if (aiPhotoEnabled)
+                    MeRow(
+                      label: 'AI 拍照识别',
+                      icon: 'camera',
+                      value: aiProviderLabel(app.settings.value),
+                      onTap: () => openAiSettings(context),
+                    ),
                 ],
               ),
               const GroupHeader('关于'),
@@ -211,7 +213,11 @@ class MePage extends StatelessWidget {
                     ),
                 ],
               ),
-              const GroupFooter('免费，没有广告。记录保存在本机；AI 识别需另行授权。'),
+              GroupFooter(
+                aiPhotoEnabled
+                    ? '免费，没有广告。记录保存在本机；AI 识别需另行授权。'
+                    : '免费，没有广告。记录保存在本机。',
+              ),
               const Padding(
                 padding: EdgeInsets.only(top: 28),
                 child: Center(child: Wordmark(fontSize: 22)),

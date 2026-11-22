@@ -1,3 +1,5 @@
+import '../../config/features.dart';
+
 import 'package:leandaily/l10n/app_messages.dart';
 
 import '../../l10n/localized_text.dart';
@@ -730,12 +732,14 @@ class _QuickFoodSheetState extends State<QuickFoodSheet> {
             children: [
               Row(
                 children: [
-                  Expanded(
-                    child: _modeTile('camera', 'AI拍照识别', false, () {
-                      if (!_saving) _openPhoto();
-                    }),
-                  ),
-                  const SizedBox(width: 8),
+                  if (aiPhotoEnabled) ...[
+                    Expanded(
+                      child: _modeTile('camera', 'AI拍照识别', false, () {
+                        if (!_saving) _openPhoto();
+                      }),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
                   Expanded(
                     child: _modeTile('search', '搜食物', _tab == '搜食物', () {
                       if (!_saving) setState(() => _tab = '搜食物');

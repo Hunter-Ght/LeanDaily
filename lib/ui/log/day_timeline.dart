@@ -1,3 +1,5 @@
+import '../../config/features.dart';
+
 import 'package:flutter/widgets.dart';
 
 import '../../app/app_controller.dart';
@@ -1135,7 +1137,7 @@ class _MealCard extends StatelessWidget {
                 children: [
                   if (analyzing) ...[
                     _tag(c, '待分析'),
-                    if (paths.isNotEmpty)
+                    if (aiPhotoEnabled && paths.isNotEmpty)
                       Pressable(
                         onTap: edit,
                         child: ConstrainedBox(
@@ -1181,7 +1183,7 @@ class _MealCard extends StatelessWidget {
                         ),
                       ),
                   ],
-                  if (records.needsAfterPhoto(m)) ...[
+                  if (aiPhotoEnabled && records.needsAfterPhoto(m)) ...[
                     _tap(
                       c,
                       '我吃光了',

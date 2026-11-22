@@ -1,3 +1,5 @@
+import '../../config/features.dart';
+
 import 'package:flutter/widgets.dart';
 
 import '../../app/app_controller.dart';
@@ -12,6 +14,7 @@ Future<void> openLogAddMenu(BuildContext context, String date) async {
   final app = context.app;
   var configured = false;
   try {
+    if (!aiPhotoEnabled) throw StateError('ai off');
     final secrets = await app.native.secretsGet();
     configured =
         secrets.modelKey.isNotEmpty &&
@@ -24,8 +27,8 @@ Future<void> openLogAddMenu(BuildContext context, String date) async {
   final picked = await showActionMenu(
     context,
     title: '记一笔',
-    message: configured ? null : '未设置 AI，可先存照片',
-    actions: const [
+    message: !aiPhotoEnabled || configured ? null : '未设置 AI，可先存照片',
+    actions: [
       MenuAction(
         id: 'train',
         label: '记一组',
@@ -41,13 +44,14 @@ Future<void> openLogAddMenu(BuildContext context, String date) async {
         icon: 'cardio',
         group: '训练',
       ),
-      MenuAction(
-        id: 'meal',
-        label: '拍照记饮食',
-        detail: '拍下这一餐，AI 估算营养',
-        icon: 'camera',
-        group: '饮食',
-      ),
+      if (aiPhotoEnabled)
+        const MenuAction(
+          id: 'meal',
+          label: '拍照记饮食',
+          detail: '拍下这一餐，AI 估算营养',
+          icon: 'camera',
+          group: '饮食',
+        ),
       MenuAction(
         id: 'quick',
         label: '搜索 / 手动记饮食',

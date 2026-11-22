@@ -1,3 +1,5 @@
+import '../../config/features.dart';
+
 import 'package:leandaily/l10n/app_messages.dart';
 
 import '../../l10n/localized_text.dart';
@@ -134,9 +136,11 @@ class _TodayNutritionStripState extends State<TodayNutritionStrip>
     final totals = jsonMap(app.repo.meals(m.iso)['totals']);
     final protein = jsNumber(totals['protein']),
         kcal = jsNumber(totals['kcal']);
-    final pending = jsonRows(app.repo.meals(m.iso)['meals'])
-        .where(records.needsAfterPhoto)
-        .toList();
+    final pending = !aiPhotoEnabled
+        ? const <Map<String, dynamic>>[]
+        : jsonRows(app.repo.meals(m.iso)['meals'])
+              .where(records.needsAfterPhoto)
+              .toList();
     final powder = jsonMap(jsonMap(app.plan['protein'])['powder']);
     final powderServing = entryFor(proteinPowderFood(powder), units: 1);
     final frequent = recent
@@ -397,14 +401,15 @@ class _TodayNutritionStripState extends State<TodayNutritionStrip>
                           soft: true,
                           onTap: () => openQuickFood(context, date: m.iso),
                         ),
-                        TodayButton(
-                          'AI拍照记录',
-                          soft: true,
-                          onTap: () {
-                            app.setDate(m.iso);
-                            openMealSheet(context);
-                          },
-                        ),
+                        if (aiPhotoEnabled)
+                          TodayButton(
+                            'AI拍照记录',
+                            soft: true,
+                            onTap: () {
+                              app.setDate(m.iso);
+                              openMealSheet(context);
+                            },
+                          ),
                       ],
                     ),
                     LText(
