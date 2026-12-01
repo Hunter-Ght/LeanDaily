@@ -7,7 +7,9 @@
 
 **A lean-physique training plan built around your body — and an app that coaches you up, week by week.**
 
-Free · Open source · No ads · No account · Local records · AI requires separate consent
+Free · Open source · No ads · No account · Local records · AI recognition: Android only
+
+> **About the iOS (App Store) version:** it does not include AI photo recognition: no AI, no API keys, no camera or photo-library access and no update check. Meals are logged manually. Optional AI photo recognition is available on Android only.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-ff6a13.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](#install)
@@ -59,7 +61,7 @@ It is a fully offline app: no account, no ads, no analytics, no server.
 
 **Rule-based progression, no black box.** All rules are deterministic, explained and tested — see [docs/PROGRESSION.md](docs/PROGRESSION.md). Double progression within a rep range; faster for beginners, stricter for advanced lifters; equipment-aware load steps; pain/form flags freeze progression; return-from-break regression; a *suggest-only* deload; bodyweight ladders (push-up, squat, row, bridge, core) that move up only when you max the reps with energy to spare; a suggest-only "try a higher-level plan" card after eight steady weeks; one Epley formula for estimated 1RM; special protection for under-18s and for cutting phases. A 26-week simulation test suite guards against absurd recommendations.
 
-**Nutrition, kept simple.** Daily calorie + protein targets (Mifflin-St Jeor with safety floors), ~300 built-in foods, one-tap favourites, optional photo recognition through *your own* OpenAI-compatible endpoint (never contacted unless you configure it).
+**Nutrition, kept simple.** Daily calorie + protein targets (Mifflin-St Jeor with safety floors), ~300 built-in foods, one-tap favourites, optional photo recognition (Android only) through *your own* OpenAI-compatible endpoint (never contacted unless you configure it).
 
 **Dark mode, foldables, accessibility.** Rail navigation and two-pane layouts on wide screens, reduced-motion support, interruptible animations.
 
@@ -71,7 +73,7 @@ Unfolded, the app switches to a side rail and two panes: today's plan on the lef
 
 ## Privacy
 
-No account, ads, analytics, crash reporting or tracking SDKs. Core records and photos stay on the device and are excluded from automatic system backup by default (iPhone and iPad users can opt in to "Include in device backup" in Backup & advanced). Optional AI recognition sends selected photos, the meal name and your note to your chosen provider only after separate consent; provider retention and fees may apply. Manual logging works without AI. Android update checks can be disabled. Public links open in your browser.
+No account, ads, analytics, crash reporting or tracking SDKs. Core records and photos stay on the device and are excluded from automatic system backup by default (iPhone and iPad users can opt in to "Include in device backup" in Backup & advanced). Optional AI recognition (Android version only) sends selected photos, the meal name and your note to your chosen provider only after separate consent; provider retention and fees may apply. Manual logging works without AI. Android update checks can be disabled. Public links open in your browser.
 
 English, Simplified Chinese and Traditional Chinese are available in Me → Language. Read the [full privacy policy](PRIVACY.en.md) and [US storefront release guide](docs/US_STORE_RELEASE.md).
 
@@ -118,7 +120,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DESIGN.md](docs/DESIG
 - [x] "Graduate to the next plan" suggestions
 - [x] Estimated 1RM as a unified strength metric
 - [x] English, Simplified Chinese and Traditional Chinese UI
-- [x] iOS builds and TestFlight upload (App Store release pending)
+- [x] iOS builds submitted to the App Store without AI features (release pending review)
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -134,4 +136,4 @@ Calorie and protein targets, body-fat estimates and training suggestions are gen
 
 [MIT](LICENSE) © 2026 Hunter-Ght
 
-The Swift native layer supports local iOS builds (iOS 15+). For local builds, signing and outstanding device checks, see [docs/IOS.md](docs/IOS.md). Signed builds have been uploaded for TestFlight; the public App Store release is pending.
+The Swift native layer supports local iOS builds (iOS 15+). For local builds, signing and outstanding device checks, see [docs/IOS.md](docs/IOS.md). The iOS version has been submitted to the App Store without any AI features (no AI recognition, no API keys, no camera or photo-library access, no update check); the public release is pending review.
